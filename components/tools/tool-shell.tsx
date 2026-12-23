@@ -20,13 +20,13 @@ const ACCENT_CLASSES = {
   "brand-3": "border-brand-3/25 bg-brand-3/10 text-brand-3",
 } as const;
 
-export function ToolShell({
+export const ToolShell = ({
   icon: Icon,
   title,
   description,
   children,
   accent = "brand",
-}: ToolShellProps) {
+}: ToolShellProps) => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">

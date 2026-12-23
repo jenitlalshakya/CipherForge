@@ -4,7 +4,7 @@ import type { HashResult } from "@/types/crypto";
 
 export const MAX_HASH_INPUT_LENGTH = 10_000;
 
-export async function sha256(text: string): Promise<HashResult> {
+export const sha256 = async (text: string): Promise<HashResult> => {
   if (text.length > MAX_HASH_INPUT_LENGTH) {
     throw new RangeError(
       `Hashing is limited to ${MAX_HASH_INPUT_LENGTH.toLocaleString()} characters.`,
@@ -26,4 +26,4 @@ export async function sha256(text: string): Promise<HashResult> {
     digest: bytesToHex(new Uint8Array(digest)),
     inputBytes: encoded.byteLength,
   };
-}
+};

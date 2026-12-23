@@ -28,13 +28,13 @@ const PASSWORD_DEFAULTS: SecretOptions = {
   count: DEFAULT_OUTPUT_COUNT,
 };
 
-function errorMessage(error: unknown): string {
+const errorMessage = (error: unknown): string => {
   return error instanceof Error && error.message
     ? error.message
     : "Secure generation failed. Try again in a modern browser.";
-}
+};
 
-export function PasswordTool() {
+export const PasswordTool = () => {
   const [options, setOptions] = useState<SecretOptions>(PASSWORD_DEFAULTS);
   const [values, setValues] = useState<string[]>([]);
   const [visible, setVisible] = useState(true);
@@ -70,14 +70,14 @@ export function PasswordTool() {
     }
   }, [options]);
 
-  function updateOption<Key extends keyof SecretOptions>(
+  const updateOption = <Key extends keyof SecretOptions>(
     key: Key,
     nextValue: SecretOptions[Key],
-  ) {
+  ) => {
     setOptions((current) => ({ ...current, [key]: nextValue }));
-  }
+  };
 
-  function handleGenerate() {
+  const handleGenerate = () => {
     if (!validation.success) {
       return;
     }
@@ -96,7 +96,7 @@ export function PasswordTool() {
     } catch (generationError) {
       setError(errorMessage(generationError));
     }
-  }
+  };
 
   return (
     <ToolShell

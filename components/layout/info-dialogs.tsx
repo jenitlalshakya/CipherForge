@@ -23,14 +23,14 @@ interface InfoDialogProps {
   className?: string;
 }
 
-function InfoDialog({
+const InfoDialog = ({
   label,
   title,
   description,
   icon,
   children,
   className,
-}: InfoDialogProps) {
+}: InfoDialogProps) => {
   return (
     <Dialog>
       <DialogTrigger
@@ -70,13 +70,13 @@ function InfoDialog({
   );
 }
 
-function InfoSection({
+const InfoSection = ({
   title,
   children,
 }: {
   title: string;
   children: ReactNode;
-}) {
+}) => {
   return (
     <section className="space-y-2">
       <h3 className="font-heading text-sm font-semibold text-foreground">
@@ -87,7 +87,7 @@ function InfoSection({
   );
 }
 
-export function PrivacyDialog() {
+export const PrivacyDialog = () => {
   return (
     <InfoDialog
       label="Privacy"
@@ -138,7 +138,7 @@ export function PrivacyDialog() {
   );
 }
 
-export function SecurityDialog() {
+export const SecurityDialog = () => {
   return (
     <InfoDialog
       label="Security"
@@ -203,7 +203,7 @@ export function SecurityDialog() {
   );
 }
 
-export function DocumentationDialog() {
+export const DocumentationDialog = () => {
   return (
     <InfoDialog
       label="Documentation"

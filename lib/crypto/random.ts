@@ -17,7 +17,7 @@ export class CryptoUnavailableError extends Error {
 
 const UINT32_RANGE = 0x1_0000_0000;
 
-export function getWebCrypto(): Crypto {
+export const getWebCrypto = (): Crypto => {
   const webCrypto = globalThis.crypto;
 
   if (
@@ -28,33 +28,33 @@ export function getWebCrypto(): Crypto {
   }
 
   return webCrypto;
-}
+};
 
-export function isWebCryptoAvailable(): boolean {
+export const isWebCryptoAvailable = (): boolean => {
   try {
     getWebCrypto();
     return true;
   } catch {
     return false;
   }
-}
+};
 
-export function isSubtleCryptoAvailable(): boolean {
+export const isSubtleCryptoAvailable = (): boolean => {
   try {
     return typeof getWebCrypto().subtle?.digest === "function";
   } catch {
     return false;
   }
-}
+};
 
 /**
  * Returns a cryptographically secure random unsigned 32-bit integer.
  */
-export function randomUint32(): number {
+export const randomUint32 = (): number => {
   const values = new Uint32Array(1);
   getWebCrypto().getRandomValues(values);
   return values[0];
-}
+};
 
 /**
  * Returns an unbiased integer in the range [0, maxExclusive).
@@ -62,7 +62,7 @@ export function randomUint32(): number {
  * Values in the final incomplete bucket of the 32-bit space are rejected,
  * which avoids the modulo bias that a naive `random % max` introduces.
  */
-export function randomInt(maxExclusive: number): number {
+export const randomInt = (maxExclusive: number): number => {
   if (!Number.isInteger(maxExclusive) || maxExclusive <= 0) {
     throw new RangeError("maxExclusive must be a positive integer.");
   }
@@ -79,9 +79,9 @@ export function randomInt(maxExclusive: number): number {
   }
 
   return value % maxExclusive;
-}
+};
 
-export function randomBytes(length: number): Uint8Array {
+export const randomBytes = (length: number): Uint8Array => {
   if (!Number.isInteger(length) || length <= 0) {
     throw new RangeError("Length must be a positive integer.");
   }
@@ -89,21 +89,21 @@ export function randomBytes(length: number): Uint8Array {
   const bytes = new Uint8Array(length);
   getWebCrypto().getRandomValues(bytes);
   return bytes;
-}
+};
 
-export function randomItem<T>(items: readonly T[]): T {
+export const randomItem = <T>(items: readonly T[]): T => {
   if (items.length === 0) {
     throw new RangeError("Cannot choose from an empty collection.");
   }
 
   return items[randomInt(items.length)];
-}
+};
 
 /**
  * Fisher–Yates shuffle using unbiased cryptographic sampling.
  * Returns a new array and leaves the input untouched.
  */
-export function secureShuffle<T>(items: readonly T[]): T[] {
+export const secureShuffle = <T>(items: readonly T[]): T[] => {
   const shuffled = [...items];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
@@ -115,4 +115,4 @@ export function secureShuffle<T>(items: readonly T[]): T[] {
   }
 
   return shuffled;
-}
+};

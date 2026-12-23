@@ -2,11 +2,11 @@
  * Triggers a local file download using a Blob URL.
  * No generated values leave the browser.
  */
-export function downloadTextFile(
+export const downloadTextFile = (
   contents: string,
   filename: string,
   mimeType = "text/plain;charset=utf-8",
-): void {
+): void => {
   const blob = new Blob([contents], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -22,9 +22,9 @@ export function downloadTextFile(
 
   // Release the blob URL on the next task so browsers can start the download.
   window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
-}
+};
 
-export function createSecretsFilename(prefix = "cipherforge-secrets"): string {
+export const createSecretsFilename = (prefix = "cipherforge-secrets"): string => {
   const now = new Date();
   const stamp = [
     now.getFullYear(),
@@ -37,4 +37,4 @@ export function createSecretsFilename(prefix = "cipherforge-secrets"): string {
   ].join("");
 
   return `${prefix}-${stamp}.txt`;
-}
+};

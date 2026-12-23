@@ -9,10 +9,10 @@ const subscribe = () => () => {};
  * true once the component is mounted. Avoids hydration mismatches without
  * setting state from an effect.
  */
-export function useMounted(): boolean {
+export const useMounted = (): boolean => {
   return useSyncExternalStore(
     subscribe,
     () => true,
     () => false,
   );
-}
+};

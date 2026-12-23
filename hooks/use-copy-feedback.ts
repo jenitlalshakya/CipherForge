@@ -11,7 +11,7 @@ interface CopyOptions {
   description?: string;
 }
 
-export function useCopyFeedback(resetAfter = 1_800) {
+export const useCopyFeedback = (resetAfter = 1_800) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -60,4 +60,4 @@ export function useCopyFeedback(resetAfter = 1_800) {
   );
 
   return { copy, copiedId, isCopied };
-}
+};

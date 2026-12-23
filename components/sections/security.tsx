@@ -78,7 +78,7 @@ const COMMITMENTS = [
   "No third-party fonts or scripts at runtime",
 ];
 
-export function SecuritySection() {
+export const SecuritySection = () => {
   return (
     <section
       id="security"

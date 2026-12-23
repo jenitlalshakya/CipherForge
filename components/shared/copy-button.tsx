@@ -19,14 +19,14 @@ interface CopyButtonProps {
   size?: "icon-xs" | "icon-sm" | "icon";
 }
 
-export function CopyButton({
+export const CopyButton = ({
   copied,
   onCopy,
   disabled = false,
   label = "Copy value",
   className,
   size = "icon-sm",
-}: CopyButtonProps) {
+}: CopyButtonProps) => {
   return (
     <Tooltip>
       <TooltipTrigger

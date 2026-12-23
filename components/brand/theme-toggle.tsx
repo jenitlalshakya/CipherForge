@@ -20,7 +20,7 @@ const NEXT_THEME = {
 
 type ThemeName = keyof typeof THEME_LABELS;
 
-export function ThemeToggle() {
+export const ThemeToggle = () => {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
 

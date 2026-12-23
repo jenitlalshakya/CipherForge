@@ -6,7 +6,7 @@ import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-export function SiteProviders({ children }: { children: ReactNode }) {
+export const SiteProviders = ({ children }: { children: ReactNode }) => {
   return (
     <ThemeProvider
       attribute="class"

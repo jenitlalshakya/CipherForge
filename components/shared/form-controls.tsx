@@ -27,7 +27,7 @@ interface SliderFieldProps {
   disabled?: boolean;
 }
 
-export function SliderField({
+export const SliderField = ({
   id,
   label,
   value,
@@ -37,7 +37,7 @@ export function SliderField({
   hint,
   onChange,
   disabled = false,
-}: SliderFieldProps) {
+}: SliderFieldProps) => {
   const labelId = `${id}-label`;
   const [draft, setDraft] = useState(String(value));
   const isFocused = useRef(false);
@@ -48,7 +48,7 @@ export function SliderField({
     }
   }, [value]);
 
-  function commitDraft() {
+  const commitDraft = () => {
     const trimmed = draft.trim();
 
     if (trimmed === "") {
@@ -69,9 +69,9 @@ export function SliderField({
     if (clamped !== value) {
       onChange(clamped);
     }
-  }
+  };
 
-  function handleInputChange(nextValue: string) {
+  const handleInputChange = (nextValue: string) => {
     setDraft(nextValue);
 
     if (nextValue.trim() === "") {
@@ -90,9 +90,9 @@ export function SliderField({
     if (clamped !== value) {
       onChange(clamped);
     }
-  }
+  };
 
-  function handleWheel(event: WheelEvent<HTMLInputElement>) {
+  const handleWheel = (event: WheelEvent<HTMLInputElement>) => {
     if (disabled || event.deltaY === 0) {
       return;
     }
@@ -108,7 +108,7 @@ export function SliderField({
 
     setDraft(String(next));
     onChange(next);
-  }
+  };
 
   return (
     <div className={cn("space-y-3", disabled && "opacity-60")}>
@@ -184,14 +184,14 @@ interface CharsetOptionProps {
   disabled?: boolean;
 }
 
-export function CharsetOption({
+export const CharsetOption = ({
   id,
   label,
   sample,
   checked,
   onCheckedChange,
   disabled = false,
-}: CharsetOptionProps) {
+}: CharsetOptionProps) => {
   return (
     <label
       htmlFor={id}
@@ -230,14 +230,14 @@ interface ToggleRowProps {
   disabled?: boolean;
 }
 
-export function ToggleRow({
+export const ToggleRow = ({
   id,
   label,
   description,
   checked,
   onCheckedChange,
   disabled = false,
-}: ToggleRowProps) {
+}: ToggleRowProps) => {
   return (
     <label
       htmlFor={id}

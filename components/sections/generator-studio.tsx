@@ -89,15 +89,15 @@ const PRESETS: Array<{
   },
 ];
 
-function getErrorMessage(error: unknown): string {
+const getErrorMessage = (error: unknown): string => {
   if (error instanceof Error && error.message) {
     return error.message;
   }
 
   return "Secure generation failed. Refresh the page and try again.";
-}
+};
 
-export function GeneratorStudio() {
+export const GeneratorStudio = () => {
   const [options, setOptions] = useState<SecretOptions>(DEFAULT_SECRET_OPTIONS);
   const [secrets, setSecrets] = useState<string[]>([]);
   const [valuesVisible, setValuesVisible] = useState(true);
@@ -173,14 +173,14 @@ export function GeneratorStudio() {
 
   const canGenerate = validation.success && cryptoReady !== false;
 
-  function updateOption<Key extends keyof SecretOptions>(
+  const updateOption = <Key extends keyof SecretOptions>(
     key: Key,
     value: SecretOptions[Key],
-  ) {
+  ) => {
     setOptions((current) => ({ ...current, [key]: value }));
-  }
+  };
 
-  function runGeneration(nextOptions: SecretOptions) {
+  const runGeneration = (nextOptions: SecretOptions) => {
     if (!isWebCryptoAvailable()) {
       setCryptoReady(false);
       setCryptoError(
@@ -197,28 +197,28 @@ export function GeneratorStudio() {
     } catch (error) {
       setCryptoError(getErrorMessage(error));
     }
-  }
+  };
 
-  function handleGenerate() {
+  const handleGenerate = () => {
     if (!validation.success) {
       return;
     }
 
     runGeneration(options);
-  }
+  };
 
-  function applyPreset(preset: (typeof PRESETS)[number]) {
+  const applyPreset = (preset: (typeof PRESETS)[number]) => {
     const nextOptions = { ...preset.options, count: options.count };
     setOptions(nextOptions);
     runGeneration(nextOptions);
-  }
+  };
 
-  function handleReset() {
+  const handleReset = () => {
     setOptions(DEFAULT_SECRET_OPTIONS);
     runGeneration(DEFAULT_SECRET_OPTIONS);
-  }
+  };
 
-  function handleCopyAll() {
+  const handleCopyAll = () => {
     if (secrets.length === 0) {
       return;
     }
@@ -230,9 +230,9 @@ export function GeneratorStudio() {
           ? "Secret copied to clipboard"
           : `${secrets.length} secrets copied to clipboard`,
     });
-  }
+  };
 
-  function handleDownload() {
+  const handleDownload = () => {
     if (secrets.length === 0) {
       return;
     }
@@ -241,15 +241,15 @@ export function GeneratorStudio() {
     toast.success("Download started", {
       description: "The file is being written locally by your browser.",
     });
-  }
+  };
 
-  function handleClear() {
+  const handleClear = () => {
     setSecrets([]);
     setValuesVisible(true);
     toast.success("Values cleared", {
       description: "Generated secrets were removed from this page.",
     });
-  }
+  };
 
   return (
     <section

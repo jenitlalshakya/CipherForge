@@ -21,13 +21,13 @@ import { apiKeySchema } from "@/lib/validation";
 
 const PREFIX_SUGGESTIONS = ["cf_live_", "sk_", "pk_", "token_"];
 
-function errorMessage(error: unknown): string {
+const errorMessage = (error: unknown): string => {
   return error instanceof Error && error.message
     ? error.message
     : "Secure key generation failed. Try again in a modern browser.";
-}
+};
 
-export function ApiKeyTool() {
+export const ApiKeyTool = () => {
   const [prefix, setPrefix] = useState(DEFAULT_API_KEY_OPTIONS.prefix);
   const [tokenLength, setTokenLength] = useState(
     DEFAULT_API_KEY_OPTIONS.tokenLength,
@@ -65,7 +65,7 @@ export function ApiKeyTool() {
     [tokenLength],
   );
 
-  function handleGenerate() {
+  const handleGenerate = () => {
     if (!validation.success) {
       return;
     }
@@ -84,7 +84,7 @@ export function ApiKeyTool() {
     } catch (generationError) {
       setError(errorMessage(generationError));
     }
-  }
+  };
 
   return (
     <ToolShell

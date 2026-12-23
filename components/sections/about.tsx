@@ -50,7 +50,7 @@ const AUDIENCES = [
   "Security teams",
 ];
 
-export function AboutSection() {
+export const AboutSection = () => {
   return (
     <section
       id="about"

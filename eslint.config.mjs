@@ -13,6 +13,24 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    rules: {
+      "func-style": [
+        "error",
+        "expression",
+        {
+          "allowArrowFunctions": true,
+        },
+      ],
+      "react/function-component-definition": [
+        "error",
+        {
+          "namedComponents": "arrow-function",
+          "unnamedComponents": "arrow-function",
+        },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;

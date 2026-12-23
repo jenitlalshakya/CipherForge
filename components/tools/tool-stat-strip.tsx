@@ -11,7 +11,7 @@ const TONE_CLASSES = {
   brand: "text-brand",
 } as const;
 
-export function ToolStatStrip({ items, className }: ToolStatStripProps) {
+export const ToolStatStrip = ({ items, className }: ToolStatStripProps) => {
   return (
     <dl
       className={cn(

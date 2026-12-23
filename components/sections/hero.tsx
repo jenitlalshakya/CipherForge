@@ -32,7 +32,7 @@ const TRUST_POINTS = [
   },
 ];
 
-export function Hero() {
+export const Hero = () => {
   return (
     <section
       id="home"

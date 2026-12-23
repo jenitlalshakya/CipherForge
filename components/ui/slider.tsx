@@ -1,14 +1,14 @@
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
-function Slider({
+const Slider = ({
   className,
   defaultValue,
   value,
   min = 0,
   max = 100,
   ...props
-}: SliderPrimitive.Root.Props) {
+}: SliderPrimitive.Root.Props) => {
   // A scalar value uses one thumb. Only array values (range sliders) should
   // render more than one thumb, otherwise every single-value slider gets a
   // second, unexpected thumb.

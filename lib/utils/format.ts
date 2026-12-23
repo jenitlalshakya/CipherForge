@@ -1,16 +1,16 @@
-export function pluralize(
+export const pluralize = (
   count: number,
   singular: string,
   plural = `${singular}s`,
-): string {
+): string => {
   return `${count} ${count === 1 ? singular : plural}`;
-}
+};
 
-export function formatNumber(value: number): string {
+export const formatNumber = (value: number): string => {
   return new Intl.NumberFormat("en-US").format(value);
-}
+};
 
-export function formatBytes(bytes: number): string {
+export const formatBytes = (bytes: number): string => {
   if (bytes < 1024) {
     return `${bytes} B`;
   }
@@ -20,8 +20,8 @@ export function formatBytes(bytes: number): string {
   }
 
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
+};
 
-export function maskValue(value: string, visible = false): string {
+export const maskValue = (value: string, visible = false): string => {
   return visible ? value : "•".repeat(value.length);
-}
+};

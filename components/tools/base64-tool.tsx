@@ -6,7 +6,7 @@ import { ByteTokenTool } from "@/components/tools/byte-token-tool";
 import { DEFAULT_BYTE_LENGTH } from "@/lib/constants";
 import { generateBase64Secret } from "@/lib/crypto/tokens";
 
-export function Base64Tool() {
+export const Base64Tool = () => {
   return (
     <ByteTokenTool
       icon={Braces}

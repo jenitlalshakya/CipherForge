@@ -5,7 +5,7 @@
  * fallback is used only when the asynchronous Clipboard API is unavailable
  * (for example, on an insecure origin).
  */
-export async function copyToClipboard(value: string): Promise<boolean> {
+export const copyToClipboard = async (value: string): Promise<boolean> => {
   if (!value) {
     return false;
   }
@@ -40,4 +40,4 @@ export async function copyToClipboard(value: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
+};

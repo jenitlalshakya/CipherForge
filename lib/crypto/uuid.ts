@@ -1,6 +1,6 @@
 import { CryptoUnavailableError, getWebCrypto, randomBytes } from "@/lib/crypto/random";
 
-function fallbackUuidV4(): string {
+const fallbackUuidV4 = (): string => {
   const bytes = randomBytes(16);
 
   // RFC 9562: version 4, variant 10xx.
@@ -18,9 +18,9 @@ function fallbackUuidV4(): string {
     hex.slice(16, 20),
     hex.slice(20),
   ].join("-");
-}
+};
 
-export function generateUuidV4(): string {
+export const generateUuidV4 = (): string => {
   const webCrypto = getWebCrypto();
 
   if (typeof webCrypto.randomUUID === "function") {
@@ -34,15 +34,15 @@ export function generateUuidV4(): string {
   }
 
   return fallbackUuidV4();
-}
+};
 
-export function generateUuidV4Batch(count: number): string[] {
+export const generateUuidV4Batch = (count: number): string[] => {
   if (!Number.isInteger(count) || count < 1 || count > 10) {
     throw new RangeError("Generate between 1 and 10 UUIDs at a time.");
   }
 
   return Array.from({ length: count }, () => generateUuidV4());
-}
+};
 
 export const UUID_V4_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

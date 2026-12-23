@@ -34,7 +34,7 @@ const STRUCTURED_DATA = {
   ],
 };
 
-export default function Home() {
+const Home = () => {
   return (
     <>
       <SiteHeader />
@@ -52,4 +52,6 @@ export default function Home() {
       />
     </>
   );
-}
+};
+
+export default Home;

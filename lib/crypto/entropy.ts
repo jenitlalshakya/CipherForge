@@ -5,18 +5,18 @@ import type {
   StrengthLabel,
 } from "@/types/crypto";
 
-export function getPoolSize(options: SecretOptions): number {
+export const getPoolSize = (options: SecretOptions): number => {
   return buildCharacterPools(options).pool.length;
-}
+};
 
-export function getRequiredPoolCount(options: SecretOptions): number {
+export const getRequiredPoolCount = (options: SecretOptions): number => {
   return buildCharacterPools(options).requiredPools.length;
-}
+};
 
-export function strengthFromBits(bits: number): {
+export const strengthFromBits = (bits: number): {
   label: StrengthLabel;
   score: number;
-} {
+} => {
   const label: StrengthLabel =
     bits >= 100
       ? "Excellent"
@@ -33,12 +33,12 @@ export function strengthFromBits(bits: number): {
   const score = Math.max(0, Math.min(100, Math.round((bits / 128) * 100)));
 
   return { label, score };
-}
+};
 
-export function estimateEntropy(
+export const estimateEntropy = (
   poolSize: number,
   length: number,
-): EntropyEstimate {
+): EntropyEstimate => {
   const bits =
     poolSize > 1 && length > 0 ? length * Math.log2(poolSize) : 0;
   const roundedBits = Math.round(bits * 10) / 10;
@@ -50,12 +50,14 @@ export function estimateEntropy(
     label,
     score,
   };
-}
+};
 
-export function estimateSecretEntropy(options: SecretOptions): EntropyEstimate {
+export const estimateSecretEntropy = (
+  options: SecretOptions,
+): EntropyEstimate => {
   return estimateEntropy(getPoolSize(options), options.length);
-}
+};
 
-export function formatEntropy(bits: number): string {
+export const formatEntropy = (bits: number): string => {
   return `${bits.toFixed(1)} bits`;
-}
+};

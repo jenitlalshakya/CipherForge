@@ -17,13 +17,13 @@ import { hashSchema } from "@/lib/validation";
 
 const SAMPLE_TEXT = "CipherForge keeps secrets local by default.";
 
-function errorMessage(error: unknown): string {
+const errorMessage = (error: unknown): string => {
   return error instanceof Error && error.message
     ? error.message
     : "Hashing failed. Try again in a modern browser.";
-}
+};
 
-export function Sha256Tool() {
+export const Sha256Tool = () => {
   const [input, setInput] = useState("");
   const [digest, setDigest] = useState("");
   const [inputBytes, setInputBytes] = useState(0);
@@ -41,7 +41,7 @@ export function Sha256Tool() {
     [input],
   );
 
-  async function handleHash() {
+  const handleHash = async () => {
     if (!validation.success || isHashing) {
       return;
     }
@@ -65,14 +65,14 @@ export function Sha256Tool() {
     } finally {
       setIsHashing(false);
     }
-  }
+  };
 
-  function handleClear() {
+  const handleClear = () => {
     setInput("");
     setDigest("");
     setInputBytes(0);
     setError(null);
-  }
+  };
 
   return (
     <ToolShell

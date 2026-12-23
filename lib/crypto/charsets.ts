@@ -34,33 +34,33 @@ export const AMBIGUOUS_CHARACTERS = new Set([
 export const BASE62_ALPHABET =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
-export function uniqueCharacters(value: string): string {
+export const uniqueCharacters = (value: string): string => {
   return Array.from(new Set(Array.from(value))).join("");
-}
+};
 
-export function stripWhitespace(value: string): string {
+export const stripWhitespace = (value: string): string => {
   return value.replace(/\s+/g, "");
-}
+};
 
-export function filterAmbiguous(value: string): string {
+export const filterAmbiguous = (value: string): string => {
   return Array.from(value)
     .filter((character) => !AMBIGUOUS_CHARACTERS.has(character))
     .join("");
-}
+};
 
-export function normalizeCustomCharacters(
+export const normalizeCustomCharacters = (
   value: string,
   excludeAmbiguous: boolean,
-): string {
+): string => {
   const withoutWhitespace = stripWhitespace(value);
   const filtered = excludeAmbiguous
     ? filterAmbiguous(withoutWhitespace)
     : withoutWhitespace;
 
   return uniqueCharacters(filtered);
-}
+};
 
-export function buildCharacterPools(options: {
+export const buildCharacterPools = (options: {
   uppercase: boolean;
   lowercase: boolean;
   numbers: boolean;
@@ -68,7 +68,7 @@ export function buildCharacterPools(options: {
   excludeAmbiguous: boolean;
   customCharacters: string;
   customOnly: boolean;
-}): { pool: string; requiredPools: string[] } {
+}): { pool: string; requiredPools: string[] } => {
   const custom = normalizeCustomCharacters(
     options.customCharacters,
     options.excludeAmbiguous,
@@ -100,4 +100,4 @@ export function buildCharacterPools(options: {
   );
 
   return { pool: combined, requiredPools };
-}
+};

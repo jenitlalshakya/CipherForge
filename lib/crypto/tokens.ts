@@ -13,20 +13,20 @@ export class TokenValidationError extends Error {
   }
 }
 
-function assertIntegerInRange(
+const assertIntegerInRange = (
   value: number,
   min: number,
   max: number,
   label: string,
-): void {
+): void => {
   if (!Number.isInteger(value) || value < min || value > max) {
     throw new TokenValidationError(
       `${label} must be between ${min} and ${max}.`,
     );
   }
-}
+};
 
-export function generateApiKey(prefix: string, tokenLength: number): string {
+export const generateApiKey = (prefix: string, tokenLength: number): string => {
   if (prefix.length > 32) {
     throw new TokenValidationError("Prefix must be 32 characters or fewer.");
   }
@@ -47,21 +47,21 @@ export function generateApiKey(prefix: string, tokenLength: number): string {
   }
 
   return `${prefix}${token}`;
-}
+};
 
-export function generateApiKeys(
+export const generateApiKeys = (
   prefix: string,
   tokenLength: number,
   count: number,
-): string[] {
+): string[] => {
   assertIntegerInRange(count, 1, 20, "Output count");
 
   return Array.from({ length: count }, () => generateApiKey(prefix, tokenLength));
-}
+};
 
 const HEX_TABLE = "0123456789abcdef";
 
-export function bytesToHex(bytes: Uint8Array): string {
+export const bytesToHex = (bytes: Uint8Array): string => {
   let output = "";
 
   for (const byte of bytes) {
@@ -69,12 +69,12 @@ export function bytesToHex(bytes: Uint8Array): string {
   }
 
   return output;
-}
+};
 
 const BASE64_ALPHABET =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-export function bytesToBase64(bytes: Uint8Array): string {
+export const bytesToBase64 = (bytes: Uint8Array): string => {
   let output = "";
 
   for (let index = 0; index < bytes.length; index += 3) {
@@ -94,18 +94,18 @@ export function bytesToBase64(bytes: Uint8Array): string {
   }
 
   return output;
-}
+};
 
-export function generateHexSecret(byteLength: number): string {
+export const generateHexSecret = (byteLength: number): string => {
   assertIntegerInRange(byteLength, 8, 64, "Byte length");
   return bytesToHex(randomBytes(byteLength));
-}
+};
 
-export function generateBase64Secret(byteLength: number): string {
+export const generateBase64Secret = (byteLength: number): string => {
   assertIntegerInRange(byteLength, 8, 64, "Byte length");
   return bytesToBase64(randomBytes(byteLength));
-}
+};
 
-export function apiKeyEntropyBits(tokenLength: number): number {
+export const apiKeyEntropyBits = (tokenLength: number): number => {
   return tokenLength * Math.log2(BASE62_ALPHABET.length);
-}
+};

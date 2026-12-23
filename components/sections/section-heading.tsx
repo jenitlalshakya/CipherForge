@@ -14,7 +14,7 @@ interface SectionHeadingProps {
   eyebrowIcon?: ReactNode;
 }
 
-export function SectionHeading({
+export const SectionHeading = ({
   id,
   eyebrow,
   title,
@@ -22,7 +22,7 @@ export function SectionHeading({
   align = "left",
   className,
   eyebrowIcon,
-}: SectionHeadingProps) {
+}: SectionHeadingProps) => {
   return (
     <div
       className={cn(

@@ -20,7 +20,7 @@ interface SecretListOutputProps {
   className?: string;
 }
 
-export function SecretListOutput({
+export const SecretListOutput = ({
   values,
   label,
   placeholder = "Nothing generated yet.",
@@ -29,11 +29,11 @@ export function SecretListOutput({
   onToggleVisibility,
   meta,
   className,
-}: SecretListOutputProps) {
+}: SecretListOutputProps) => {
   const { copy, isCopied } = useCopyFeedback();
   const count = values.length;
 
-  function handleCopyAll() {
+  const handleCopyAll = () => {
     if (count === 0) {
       return;
     }
@@ -45,7 +45,7 @@ export function SecretListOutput({
           ? `${label} copied to clipboard`
           : `${count} values copied to clipboard`,
     });
-  }
+  };
 
   return (
     <div

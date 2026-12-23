@@ -33,13 +33,13 @@ interface ByteTokenToolProps {
   generate: (byteLength: number) => string;
 }
 
-function errorMessage(error: unknown): string {
+const errorMessage = (error: unknown): string => {
   return error instanceof Error && error.message
     ? error.message
     : "Secure generation failed. Try again in a modern browser.";
-}
+};
 
-export function ByteTokenTool({
+export const ByteTokenTool = ({
   icon,
   title,
   description,
@@ -51,7 +51,7 @@ export function ByteTokenTool({
   hint,
   note,
   generate,
-}: ByteTokenToolProps) {
+}: ByteTokenToolProps) => {
   const [byteLength, setByteLength] = useState(defaultByteLength);
   const [count, setCount] = useState(DEFAULT_OUTPUT_COUNT);
   const [values, setValues] = useState<string[]>([]);
@@ -82,7 +82,7 @@ export function ByteTokenTool({
   const entropyBits = byteLength * 8;
   const strength = strengthFromBits(entropyBits);
 
-  function handleGenerate() {
+  const handleGenerate = () => {
     if (!validation.success) {
       return;
     }
@@ -101,7 +101,7 @@ export function ByteTokenTool({
     } catch (generationError) {
       setError(errorMessage(generationError));
     }
-  }
+  };
 
   return (
     <ToolShell

@@ -33,7 +33,7 @@ const PARTICLES = [
 
 const HEX_FRAGMENTS = ["7f a3 9c 2e", "b8 04 e1 6d", "3a f9 12 c7"];
 
-export function HeroVisual() {
+export const HeroVisual = () => {
   const reduceMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const pointerX = useMotionValue(0);
@@ -45,7 +45,7 @@ export function HeroVisual() {
   const rotateX = useTransform(springY, [-0.5, 0.5], [4, -4]);
   const rotateY = useTransform(springX, [-0.5, 0.5], [-5, 5]);
 
-  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (reduceMotion || !containerRef.current) {
       return;
     }
@@ -53,12 +53,12 @@ export function HeroVisual() {
     const bounds = containerRef.current.getBoundingClientRect();
     pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
     pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
-  }
+  };
 
-  function resetPointer() {
+  const resetPointer = () => {
     pointerX.set(0);
     pointerY.set(0);
-  }
+  };
 
   return (
     <div

@@ -12,13 +12,13 @@ interface RevealProps {
   once?: boolean;
 }
 
-export function Reveal({
+export const Reveal = ({
   children,
   className,
   delay = 0,
   y = 22,
   once = true,
-}: RevealProps) {
+}: RevealProps) => {
   const reduceMotion = useReducedMotion();
 
   return (

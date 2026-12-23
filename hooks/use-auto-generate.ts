@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
  * pure and identical to the server output. Secrets are generated only after
  * the page is interactive, never during render or on the server.
  */
-export function useAutoGenerate(callback: () => void): void {
+export const useAutoGenerate = (callback: () => void): void => {
   const initialCallback = useRef(callback);
 
   useEffect(() => {
@@ -19,4 +19,4 @@ export function useAutoGenerate(callback: () => void): void {
 
     return () => window.clearTimeout(timeout);
   }, []);
-}
+};

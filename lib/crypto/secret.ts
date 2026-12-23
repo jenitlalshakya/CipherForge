@@ -9,7 +9,7 @@ export class SecretValidationError extends Error {
   }
 }
 
-function assertValidOptions(options: SecretOptions): void {
+const assertValidOptions = (options: SecretOptions): void => {
   if (!Number.isInteger(options.length)) {
     throw new SecretValidationError("Length must be a whole number.");
   }
@@ -37,7 +37,7 @@ function assertValidOptions(options: SecretOptions): void {
       "Increase the length to include every selected character type.",
     );
   }
-}
+};
 
 /**
  * Generates one cryptographically secure secret.
@@ -46,7 +46,7 @@ function assertValidOptions(options: SecretOptions): void {
  * then the result is securely shuffled so the guaranteed characters are not
  * predictable by position.
  */
-export function generateSecret(options: SecretOptions): string {
+export const generateSecret = (options: SecretOptions): string => {
   assertValidOptions(options);
 
   const { pool, requiredPools } = buildCharacterPools(options);
@@ -62,13 +62,13 @@ export function generateSecret(options: SecretOptions): string {
   }
 
   return secureShuffle(characters).join("");
-}
+};
 
-export function generateSecrets(
+export const generateSecrets = (
   options: SecretOptions,
   count = options.count,
-): string[] {
+): string[] => {
   assertValidOptions({ ...options, count });
 
   return Array.from({ length: count }, () => generateSecret(options));
-}
+};

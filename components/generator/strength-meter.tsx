@@ -44,7 +44,7 @@ interface StrengthMeterProps {
   className?: string;
 }
 
-export function StrengthMeter({ entropy, className }: StrengthMeterProps) {
+export const StrengthMeter = ({ entropy, className }: StrengthMeterProps) => {
   const tone = TONE[entropy.label];
 
   return (

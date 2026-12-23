@@ -5,7 +5,7 @@ interface LogoMarkProps {
   size?: number;
 }
 
-export function LogoMark({ className, size = 36 }: LogoMarkProps) {
+export const LogoMark = ({ className, size = 36 }: LogoMarkProps) => {
   return (
     <svg
       width={size}
@@ -77,12 +77,12 @@ interface LogoProps {
   size?: number;
 }
 
-export function Logo({
+export const Logo = ({
   className,
   markClassName,
   showTagline = false,
   size = 36,
-}: LogoProps) {
+}: LogoProps) => {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span className="relative inline-flex">

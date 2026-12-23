@@ -21,7 +21,7 @@ interface SecretOutputProps {
   codeClassName?: string;
 }
 
-export function SecretOutput({
+export const SecretOutput = ({
   value,
   label,
   placeholder = "Nothing generated yet.",
@@ -32,7 +32,7 @@ export function SecretOutput({
   meta,
   className,
   codeClassName,
-}: SecretOutputProps) {
+}: SecretOutputProps) => {
   const displayValue = value
     ? visible
       ? value

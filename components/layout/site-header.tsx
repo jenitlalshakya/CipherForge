@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/sheet";
 import { NAV_LINKS } from "@/lib/constants";
 
-export function SiteHeader() {
+export const SiteHeader = () => {
   const [open, setOpen] = useState(false);
 
   return (

@@ -78,26 +78,26 @@ const TOOLS: Array<{
   },
 ];
 
-function toolForHash(hash: string) {
+const toolForHash = (hash: string) => {
   return TOOLS.find((tool) => `#${tool.hash}` === hash);
-}
+};
 
-export function ToolsSection() {
+export const ToolsSection = () => {
   const [activeTool, setActiveTool] = useState(TOOLS[0].value);
 
   useEffect(() => {
-    function syncFromHash() {
+    const syncFromHash = () => {
       const match = toolForHash(window.location.hash);
 
       if (match) {
         setActiveTool(match.value);
       }
-    }
+    };
 
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
 
-    function handleAnchorClick(event: MouseEvent) {
+    const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target;
 
       if (!(target instanceof Element)) {
@@ -116,7 +116,7 @@ export function ToolsSection() {
       if (match) {
         setActiveTool(match.value);
       }
-    }
+    };
 
     document.addEventListener("click", handleAnchorClick);
 
@@ -126,7 +126,7 @@ export function ToolsSection() {
     };
   }, []);
 
-  function handleValueChange(value: string | number | null) {
+  const handleValueChange = (value: string | number | null) => {
     if (typeof value !== "string") {
       return;
     }
@@ -138,7 +138,7 @@ export function ToolsSection() {
     if (tool) {
       window.history.replaceState(null, "", `#${tool.hash}`);
     }
-  }
+  };
 
   return (
     <section

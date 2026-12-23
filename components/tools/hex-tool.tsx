@@ -6,7 +6,7 @@ import { ByteTokenTool } from "@/components/tools/byte-token-tool";
 import { DEFAULT_BYTE_LENGTH } from "@/lib/constants";
 import { generateHexSecret } from "@/lib/crypto/tokens";
 
-export function HexTool() {
+export const HexTool = () => {
   return (
     <ByteTokenTool
       icon={Binary}

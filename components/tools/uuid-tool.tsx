@@ -16,13 +16,13 @@ import { isWebCryptoAvailable } from "@/lib/crypto/random";
 import { generateUuidV4Batch } from "@/lib/crypto/uuid";
 import { uuidCountSchema } from "@/lib/validation";
 
-function errorMessage(error: unknown): string {
+const errorMessage = (error: unknown): string => {
   return error instanceof Error && error.message
     ? error.message
     : "UUID generation failed. Try again in a modern browser.";
-}
+};
 
-export function UuidTool() {
+export const UuidTool = () => {
   const [count, setCount] = useState(DEFAULT_UUID_COUNT);
   const [uuids, setUuids] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export function UuidTool() {
     ? null
     : validation.error.issues[0]?.message;
 
-  function handleGenerate() {
+  const handleGenerate = () => {
     if (!validation.success) {
       return;
     }
@@ -63,9 +63,9 @@ export function UuidTool() {
     } catch (generationError) {
       setError(errorMessage(generationError));
     }
-  }
+  };
 
-  function handleCopyAll() {
+  const handleCopyAll = () => {
     if (uuids.length === 0) {
       return;
     }
@@ -77,7 +77,7 @@ export function UuidTool() {
           ? "UUID copied to clipboard"
           : `${uuids.length} UUIDs copied to clipboard`,
     });
-  }
+  };
 
   return (
     <ToolShell

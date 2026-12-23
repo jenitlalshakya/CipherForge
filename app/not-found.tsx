@@ -61,7 +61,7 @@ const DESTINATIONS = [
   },
 ];
 
-export default async function NotFound() {
+const NotFound = async () => {
   const year = await getCopyrightYear();
 
   return (
@@ -229,4 +229,6 @@ export default async function NotFound() {
       </footer>
     </div>
   );
-}
+};
+
+export default NotFound;
