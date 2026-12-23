@@ -1,6 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type WheelEvent,
+} from "react";
 import { cn } from "cn";
 
 import { Checkbox } from "@/components/ui/checkbox";
@@ -33,15 +39,75 @@ export function SliderField({
   disabled = false,
 }: SliderFieldProps) {
   const labelId = `${id}-label`;
+  const [draft, setDraft] = useState(String(value));
+  const isFocused = useRef(false);
+
+  useEffect(() => {
+    if (!isFocused.current) {
+      setDraft(String(value));
+    }
+  }, [value]);
+
+  function commitDraft() {
+    const trimmed = draft.trim();
+
+    if (trimmed === "") {
+      setDraft(String(value));
+      return;
+    }
+
+    const parsed = Number(trimmed);
+
+    if (!Number.isFinite(parsed)) {
+      setDraft(String(value));
+      return;
+    }
+
+    const clamped = Math.min(max, Math.max(min, Math.round(parsed)));
+    setDraft(String(clamped));
+
+    if (clamped !== value) {
+      onChange(clamped);
+    }
+  }
 
   function handleInputChange(nextValue: string) {
+    setDraft(nextValue);
+
+    if (nextValue.trim() === "") {
+      return;
+    }
+
     const parsed = Number(nextValue);
 
     if (!Number.isFinite(parsed)) {
       return;
     }
 
-    onChange(Math.min(max, Math.max(min, Math.round(parsed))));
+    const rounded = Math.round(parsed);
+    const clamped = Math.min(max, Math.max(min, rounded));
+
+    if (clamped !== value) {
+      onChange(clamped);
+    }
+  }
+
+  function handleWheel(event: WheelEvent<HTMLInputElement>) {
+    if (disabled || event.deltaY === 0) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const parsed = Number(draft);
+    const current =
+      draft.trim() !== "" && Number.isFinite(parsed) ? parsed : value;
+    const base = Math.min(max, Math.max(min, Math.round(current)));
+    const direction = event.deltaY < 0 ? 1 : -1;
+    const next = Math.min(max, Math.max(min, base + direction * step));
+
+    setDraft(String(next));
+    onChange(next);
   }
 
   return (
@@ -64,10 +130,23 @@ export function SliderField({
           min={min}
           max={max}
           step={step}
-          value={value}
+          value={draft}
           disabled={disabled}
+          onFocus={() => {
+            isFocused.current = true;
+          }}
+          onBlur={() => {
+            isFocused.current = false;
+            commitDraft();
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              commitDraft();
+            }
+          }}
           onChange={(event) => handleInputChange(event.target.value)}
-          className="h-8 w-[4.5rem] shrink-0 text-right font-mono text-sm tabular-nums"
+          onWheel={handleWheel}
+          className="h-8 w-[4.5rem] shrink-0 text-right font-mono text-sm tabular-nums [appearance:textfield] [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>
 
